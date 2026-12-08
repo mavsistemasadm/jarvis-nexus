@@ -9,7 +9,7 @@ const SP_API = process.env.SPOTIFY_API_URL || 'https://api.spotify.com';
    SPOTIFY_REFRESH_TOKEN no env continua valendo, se existir. */
 const db = require('../lib/supabase');
 const CHAVE = 'spotify';
-const RETORNO = 'https://jarvis.nexuspericial.com.br/api/spotify/callback';
+const RETORNO = 'https://jarvis.nexxuspericial.com.br/api/spotify/callback';
 
 async function lerIntegracao() {
   try { const [l] = await db.query('integracoes', `chave=eq.${CHAVE}&limit=1`); return l && l.valor ? l.valor : null; } catch { return null; }
@@ -40,7 +40,7 @@ async function accessToken() {
   const c = creds();
   if (!c.refresh) c.refresh = (await lerIntegracao())?.refresh_token;
   if (!c.id || !c.secret) throw new Error('Spotify sem SPOTIFY_CLIENT_ID/SECRET na Vercel');
-  if (!c.refresh) throw new Error('Spotify ainda não conectado: abra jarvis.nexuspericial.com.br/api/spotify/login uma vez');
+  if (!c.refresh) throw new Error('Spotify ainda não conectado: abra jarvis.nexxuspericial.com.br/api/spotify/login uma vez');
   const r = await fetch(`${SP_ACCOUNTS}/api/token`, {
     method: 'POST',
     headers: {

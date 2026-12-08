@@ -16,7 +16,7 @@ function pagina(res, status, titulo, texto) {
 module.exports = async (req, res) => {
   if (!donoDaSessao(req)) {
     res.statusCode = 302;
-    res.setHeader('Location', 'https://www.nexuspericial.com.br/abrir/jarvis');
+    res.setHeader('Location', 'https://www.nexxuspericial.com.br/abrir/jarvis');
     return res.end();
   }
   const url = new URL(req.url, 'http://x');

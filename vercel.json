@@ -40,6 +40,19 @@
   ],
   "routes": [
     {
+      "src": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jarvis.nexuspericial.com.br"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://jarvis.nexxuspericial.com.br/$1"
+      }
+    },
+    {
       "src": "/api/spotify/(.*)",
       "dest": "/api/spotify.js"
     },
