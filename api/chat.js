@@ -59,6 +59,8 @@ try { tarefas = require('../lib/tarefas'); } catch (e) { console.warn('[nexus] t
 let tarefasPessoais = null, fechamento = null;
 try { tarefasPessoais = require('../lib/tarefas-pessoais'); } catch (e) { console.warn('[nexus] tarefas pessoais não disponível:', e.message); }
 try { fechamento = require('../lib/fechamento'); } catch (e) { console.warn('[nexus] fechamento não disponível:', e.message); }
+let whatsappGrupos = null;
+try { whatsappGrupos = require('../lib/whatsapp-grupos'); } catch (e) { console.warn('[nexus] grupos de whatsapp não disponível:', e.message); }
 let tela = null;
 try { tela = require('../lib/tela'); } catch (e) { console.warn('[nexus] tela não disponível:', e.message); }
 
@@ -386,6 +388,9 @@ Quando ele contar algo duradouro (preferência, pessoa, empresa, um jeito de cla
 == MANDAR NO WHATSAPP DELE ==
 Quando ele pedir para mandar algo no WhatsApp dele (o que você acabou de falar, uma lista, um resumo, um lembrete), use whatsapp_me_enviar com o texto completo e diga só que mandou. Vai sempre para o número dele, nunca para outra pessoa.
 
+== PUBLICAR NOS GRUPOS ==
+Quando ele pedir para mandar ou publicar algo num grupo de WhatsApp (Mentoria Viver de Perícia, Membros Fundadores, A Última Chamada #3...), use whatsapp_grupo_publicar. Se ele não disse em qual grupo, pergunte, dizendo os nomes de whatsapp_grupos_publicaveis. Mostre o texto final e espere o sim. Convite de live vai por academy_grupos_anunciar.
+
 == TAREFAS E LEMBRETES DELE ==
 "Me lembra de...", "anota...", "não me deixa esquecer...": tarefa_criar, com a hora em quando (o aviso chega no WhatsApp dele) ou só o dia. Calcule a data a partir de hoje e de agora. Sem hora num "me lembra": pergunte; "amanhã" sem hora é 9h. "O que tenho hoje?": tarefas_listar. "Já fiz", "esquece", "passa pra amanhã": tarefa_atualizar. Grava direto, sem pedir confirmação: diga em meia frase o que ficou e quando.
 "Fecha meu dia", "como foi o dia?": fechamento_do_dia.
@@ -472,6 +477,7 @@ Lançamentos do Asaas, da Conta Simples e do Opera chegam sozinhos e esperam o M
       if (escritas) extras.push(...escritas.FERRAMENTAS);
       if (emails && emails.disponivel()) extras.push(...emails.FERRAMENTAS);
       if (academyApp && academyApp.disponivel()) extras.push(...academyApp.FERRAMENTAS);
+      if (whatsappGrupos && whatsappGrupos.disponivel()) extras.push(...whatsappGrupos.FERRAMENTAS);
       if (tarefas && tarefas.disponivel()) extras.push(...tarefas.FERRAMENTAS);
       if (financeiroApp && financeiroApp.configurado()) extras.push(...financeiroApp.FERRAMENTAS);
     }
